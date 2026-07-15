@@ -1,34 +1,34 @@
 display_information:
-    name: Xenia
-    description: Tracks helpful `#welcome` repliers and huddle participation
-    background_color: '#2d7d46'
+  name: Xenia
+  description: Tracks helpful `#welcome` repliers and huddle participation
+  background_color: "#2d7d46"
 features:
-    bot_user:
-        display_name: Xenia
-        always_online: false
-    slash_commands:
-        - command: /welcome-leaderboard
-          url: https://xenia.hackclub.com/slack/events
-          description: Show who has helped the most newcomers in `#welcome`
-        - command: /huddle-leaderboard
-          url: https://xenia.hackclub.com/slack/events
-          description: Show who has attended the most `#welcome` huddles
+  bot_user:
+    display_name: Xenia
+    always_online: false
+  slash_commands:
+    - command: /welcome-leaderboard
+      url: https://xenia.hackclub.com/slack/events
+      description: Show who has helped the most newcomers in `#welcome`
+    - command: /huddle-leaderboard
+      url: https://xenia.hackclub.com/slack/events
+      description: Show who has attended the most `#welcome` huddles
 oauth_config:
-    scopes:
-        bot:
-            - channels:history
-            - channels:read
-            - chat:write
-            - commands
-            - users:read
+  scopes:
+    bot:
+      - channels:history
+      - channels:read
+      - chat:write
+      - commands
+      - users:read
 settings:
-    event_subscriptions:
-        request_url: https://xenia.hackclub.com/slack/events
-        bot_events:
-            - message.channels
-            - user_huddle_changed
-    interactivity:
-        is_enabled: false
-    org_deploy_enabled: false
-    socket_mode_enabled: false
-    token_rotation_enabled: false
+  event_subscriptions:
+    request_url: https://xenia.hackclub.com/slack/events
+    bot_events:
+      - message.channels
+      - user_huddle_changed
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

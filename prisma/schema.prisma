@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          String  @id
+  displayName String?
+  isBot       Boolean @default(false)
+}
+
+model WelcomeThread {
+  threadTs   String   @id
+  newcomerId String
+  createdAt  DateTime @default(now())
+}
+
+model WelcomeInteraction {
+  id           String   @id @default(uuid())
+  threadTs     String
+  helperId     String
+  firstReplyAt DateTime
+  replyCount   Int      @default(0)
+  isFirstReply Boolean  @default(false)
+
+  @@unique([threadTs, helperId], name: "threadTs_helperId")
+}
