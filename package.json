@@ -1,0 +1,17 @@
+{
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development bun --watch index.ts",
+    "fmt": "prettier --write ."
+  },
+  "dependencies": {
+    "@slack/bolt": "^4.6.0",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.7",
+    "@types/express": "^5.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "^6.0.2"
+  }
+}

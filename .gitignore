@@ -1,0 +1,9 @@
+node_modules
+dist
+generated
+.env
+
+pnpm-lock.yaml
+
+.DS_Store
+tmp*
