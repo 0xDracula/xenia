@@ -22,11 +22,14 @@ for (const feature of features) {
 }
 
 type MessageListener = (
-  args: SlackEventMiddlewareArgs<"message"> & AllMiddlewareArgs
+  args: SlackEventMiddlewareArgs<"message"> & AllMiddlewareArgs,
 ) => Promise<void>;
 
 const messageListeners: MessageListener[] = features
-  .filter((f): f is typeof f & { messageListener: MessageListener } => "messageListener" in f)
+  .filter(
+    (f): f is typeof f & { messageListener: MessageListener } =>
+      "messageListener" in f,
+  )
   .map((f) => f.messageListener);
 
 app.event("message", async (args) => {

@@ -10,7 +10,7 @@ features:
     - command: /xenia-welcome
       url: https://xenia.hackclub.com/slack/events
       description: Show who has helped the most newcomers in `#welcome`
-    - command: /huddle-leaderboard
+    - command: /xenia-huddle
       url: https://xenia.hackclub.com/slack/events
       description: Show who has attended the most `#welcome` huddles
 oauth_config:
