@@ -1,9 +1,10 @@
-import { App } from "@slack/bolt";
+import { App, SlackEventMiddlewareArgs, AllMiddlewareArgs } from "@slack/bolt";
 import { receiver, startExpressServer } from "./endpoints/index.js";
 import { features } from "./features/index.js";
 import { env } from "./utils/index.js";
 
 const isDevMode = env.NODE_ENV === "development";
+const devChannel = env.DEV_CHANNEL;
 
 const app = new App({
   token: env.SLACK_BOT_TOKEN,
@@ -19,6 +20,25 @@ for (const feature of features) {
     feature.register(app);
   }
 }
+
+type MessageListener = (
+  args: SlackEventMiddlewareArgs<"message"> & AllMiddlewareArgs
+) => Promise<void>;
+
+const messageListeners: MessageListener[] = features
+  .filter((f): f is typeof f & { messageListener: MessageListener } => "messageListener" in f)
+  .map((f) => f.messageListener);
+
+app.event("message", async (args) => {
+  const { body } = args;
+  const { event } = body;
+  if (!event || event.type !== "message") return;
+  const { channel } = event;
+
+  if (isDevMode && channel !== devChannel) return;
+
+  await Promise.all(messageListeners.map((listener) => listener(args)));
+});
 
 const port = env.PORT || 3000;
 
