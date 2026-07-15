@@ -12,7 +12,12 @@ Xenis is used to track Hack Club's `#welcome-to-the-club` channel: who's helping
 ## Commands
 
 - `/xenia-welcome`: opens a modal ranking the most active helpers
+
+![welcome](https://cdn.hackclub.com/019f65e1-03e2-7f54-8fbe-c2685be43ef2/image%20(12).png)
+
 - `/xenia-huddle`: opens a modal ranking members by time spent in huddles
+
+![huddle](https://cdn.hackclub.com/019f65e3-4bf0-7560-95e1-931f74d1584b/image%20(13).png)
 
 ## Setup
 
