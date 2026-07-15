@@ -7,7 +7,7 @@ features:
     display_name: Xenia
     always_online: false
   slash_commands:
-    - command: /welcome-leaderboard
+    - command: /xenia-welcome
       url: https://xenia.hackclub.com/slack/events
       description: Show who has helped the most newcomers in `#welcome`
     - command: /huddle-leaderboard
@@ -31,7 +31,8 @@ settings:
       - message.groups
       - user_huddle_changed
   interactivity:
-    is_enabled: false
+    is_enabled: true
+    request_url: https://xenia.hackclub.com/slack/events
   org_deploy_enabled: false
   socket_mode_enabled: false
   token_rotation_enabled: false
