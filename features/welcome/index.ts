@@ -18,6 +18,9 @@ async function messageListener(
 function register(app: App) {
   app.command("/xenia-welcome", leaderboardCommand);
   app.action("view_helper_threads", viewHelperThreads);
+  app.action("view_thread_link", async ({ ack }) => {
+    await ack();
+  });
 }
 
 export { messageListener, register };

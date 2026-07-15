@@ -38,6 +38,7 @@ function buildThreadsView(helperDisplayName: string, threads: ThreadRow[]) {
                 type: "button" as const,
                 text: { type: "plain_text" as const, text: "View thread" },
                 url: t.permalink,
+                action_id: "view_thread_link",
               },
             };
             return i === threads.length - 1
