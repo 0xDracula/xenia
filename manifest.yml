@@ -20,12 +20,15 @@ oauth_config:
       - channels:read
       - chat:write
       - commands
+      - groups:history
+      - groups:read
       - users:read
 settings:
   event_subscriptions:
     request_url: https://xenia.hackclub.com/slack/events
     bot_events:
       - message.channels
+      - message.groups
       - user_huddle_changed
   interactivity:
     is_enabled: false

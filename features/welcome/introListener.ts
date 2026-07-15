@@ -1,5 +1,5 @@
 import type { SlackEventMiddlewareArgs, AllMiddlewareArgs } from '@slack/bolt';
-import { env, getPrisma } from '../../utils/index.js';
+import { env, getPrisma, upsertUser } from '../../utils/index.js';
 
 async function introListener({
     payload,
@@ -15,15 +15,7 @@ async function introListener({
 
     const prisma = getPrisma();
 
-    const info = await client.users.info({ user });
-    const displayName = info.user?.profile?.display_name || info.user?.real_name || null;
-    const isBot = info.user?.is_bot ?? false;
-
-    await prisma.user.upsert({
-        where: { id: user },
-        update: { displayName, isBot },
-        create: { id: user, displayName, isBot },
-    });
+    await upsertUser(client, prisma, user);
 
     await prisma.welcomeThread.upsert({
         where: { threadTs: ts },
