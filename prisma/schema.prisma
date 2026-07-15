@@ -29,3 +29,19 @@ model WelcomeInteraction {
 
   @@unique([threadTs, helperId], name: "threadTs_helperId")
 }
+
+model Huddle {
+  id        String    @id
+  channelId String
+  threadTs  String
+  startedAt DateTime  @default(now())
+  endedAt   DateTime?
+}
+
+model HuddleParticipant {
+  id       String    @id @default(uuid())
+  huddleId String
+  userId   String
+  joinedAt DateTime
+  leftAt   DateTime?
+}
