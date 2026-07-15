@@ -21,6 +21,7 @@ async function startListener({
             id: room.id,
             channelId: env.WELCOME_CHANNEL,
             threadTs: payload.ts,
+            starterId: room.created_by ?? null,
             startedAt: new Date(Number(payload.ts) * 1000),
         },
     });
